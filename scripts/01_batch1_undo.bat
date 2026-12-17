@@ -93,10 +93,10 @@ com.samsung.android.aircommandmanager
   "%ADB%" shell pm enable %%P
 )
 echo.
-echo Setting animation scales to 0.5x
-"%ADB%" shell settings put global window_animation_scale 0.5
-"%ADB%" shell settings put global transition_animation_scale 0.5
-"%ADB%" shell settings put global animator_duration_scale 0.5
+echo Restoring animation scales to 1.0x (stock)
+"%ADB%" shell settings put global window_animation_scale 1.0
+"%ADB%" shell settings put global transition_animation_scale 1.0
+"%ADB%" shell settings put global animator_duration_scale 1.0
 echo.
 echo Undo done. Restart the watch.
 pause

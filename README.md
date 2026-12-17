@@ -21,6 +21,7 @@ scripts/
   01_batch1_undo.bat            Re-enable everything from batch 1
   02_batch2_heavy_apps.bat      28 heavy background apps + cache trim
   02_batch2_undo.bat            Re-enable everything from batch 2
+LICENSE                         MIT
 ```
 
 ## Prerequisites
@@ -45,7 +46,7 @@ scripts/
 
 ## Step 3 — Pair the PC with the watch (first time only)
 
-1. Keep the repo folder beside the `platform-tools` folder (scripts look for `..\platform-tools\adb.exe`, so the repo layout works as-is).
+1. Put the `platform-tools` folder **inside the repo folder** (beside the `scripts` folder) — the scripts look for `..\platform-tools\adb.exe` relative to `scripts\`, and also check `scripts\platform-tools\`, your Downloads folder, and PATH.
 2. Open a terminal inside `platform-tools` (Shift + right-click → Open in Terminal).
 3. On the watch: **Wireless debugging → Pair new device**. It shows a pairing IP:port and a 6-digit Wi-Fi pairing code. (This pairing port is *different* from the connection port in Step 2.)
 4. In the terminal:
@@ -78,7 +79,7 @@ The watch must appear **exactly once**, as `device`.
 
 ## Step 5 — Audit first (read-only)
 
-Run `scripts/00_full_audit_read_only.bat`. It changes nothing; it writes `watch-inventory.txt` with model, software, battery, storage, RAM use, running processes, wake locks, animation scales, and the full package list. Review it before disabling anything — your package list may differ.
+Run `scripts/00_full_audit_read_only.bat`. It changes nothing; it writes `scripts/watch-inventory.txt` with model, software, battery, storage, RAM use, running processes, wake locks, animation scales, and the full package list. Review it before disabling anything — your package list may differ. That file is your personal device inventory: don't commit or share it (it's in `.gitignore`).
 
 ## Step 6 — Run the debloat batches
 
@@ -127,4 +128,4 @@ Also check heat: a watch at ~39 °C on the charger throttles hard. Judge perform
 
 ## Licence
 
-MIT — use, fork, and adapt for your own watch. Package lists were built from one SM-R870 inventory; verify against your own audit (Step 5) before running.
+MIT — see [LICENSE](LICENSE). Use, fork, and adapt for your own watch. Package lists were built from one SM-R870 inventory; verify against your own audit (Step 5) before running.

@@ -1,0 +1,13 @@
+# Audit output: your personal watch inventory (package list, device info) — never commit/share
+watch-inventory.txt
+scripts/watch-inventory.txt
+
+# Local tooling (download platform-tools yourself; do not commit it)
+platform-tools/
+scripts/platform-tools/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
