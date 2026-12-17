@@ -45,7 +45,7 @@ scripts/
 
 ## Step 3 — Pair the PC with the watch (first time only)
 
-1. Put the scripts beside the `platform-tools` folder.
+1. Keep the repo folder beside the `platform-tools` folder (scripts look for `..\platform-tools\adb.exe`, so the repo layout works as-is).
 2. Open a terminal inside `platform-tools` (Shift + right-click → Open in Terminal).
 3. On the watch: **Wireless debugging → Pair new device**. It shows a pairing IP:port and a 6-digit Wi-Fi pairing code. (This pairing port is *different* from the connection port in Step 2.)
 4. In the terminal:
@@ -82,7 +82,7 @@ Run `scripts/00_full_audit_read_only.bat`. It changes nothing; it writes `watch-
 
 ## Step 6 — Run the debloat batches
 
-1. Double-click `scripts/01_batch1_safe_junk.bat`. Each line should reply `Package ... new state: disabled-user`.
+1. Double-click `scripts/01_batch1_safe_junk.bat`. The batch scripts refuse to run unless exactly one device is connected, so the dual-connection trap fails loudly instead of silently doing nothing. Each line should reply `Package ... new state: disabled-user`.
    - Batch 1 (55 packages): Bixby (agent, wakeup, voice service), diagnostics/telemetry, Smart Switch leftovers, SmartThings, Samsung Cloud, 25+ novelty watch faces (AR Emoji, Bitmoji, etc.), camera/Buds controllers, gallery, video player, decorative fonts. Also sets animation scales to 0.5x.
 2. Double-click `scripts/02_batch2_heavy_apps.bat`.
    - Batch 2 (28 packages): Samsung Calendar, Samsung Messages (duplicate of Google Messages), Samsung account service, battery-saving settings, Weather, Voice Recorder, Calculator, Outlook, Reminder, Routines, World Clock, Compass, Flashlight, music services, health background services, heavy modular watch faces. Also trims caches.

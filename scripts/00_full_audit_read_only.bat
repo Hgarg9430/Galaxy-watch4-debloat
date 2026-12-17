@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions
+setlocal EnableExtensions EnableDelayedExpansion
 title Galaxy Watch4 full audit - READ ONLY
 cd /d "%~dp0"
 
@@ -12,7 +12,7 @@ echo ============================================================
 echo.
 
 set "ADB="
-for %%P in ("adb.exe" "%~dp0platform-tools\adb.exe" "%USERPROFILE%\Downloads\platform-tools\adb.exe" "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe") do (
+for %%P in ("adb.exe" "%~dp0platform-tools\adb.exe" "%~dp0..\platform-tools\adb.exe" "%~dp0..\platform-tools\adb.exe" "%USERPROFILE%\Downloads\platform-tools\adb.exe" "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe") do (
   if not defined ADB if exist "%%~P" set "ADB=%%~P"
 )
 if not defined ADB (
@@ -50,8 +50,8 @@ if /i not "%PAIR_NOW%"=="Y" (
   echo On the watch open Wireless debugging - Pair new device.
   echo Type the pairing address exactly as shown, for example 192.168.1.42:37123
   set /p PAIR_ADDR=Pairing IP:port: 
-  if "%PAIR_ADDR%"=="" goto :badinput
-  "%ADB%" pair %PAIR_ADDR%
+  if "!PAIR_ADDR!"=="" goto :badinput
+  "%ADB%" pair !PAIR_ADDR!
   echo.
   echo If pairing succeeded, go back to the main Wireless debugging screen.
   echo The CONNECTION port there is different from the pairing port.
@@ -126,7 +126,7 @@ del "%TEMP%\watch-settings-system.txt" "%TEMP%\watch-settings-secure.txt" >nul 2
 "%ADB%" -s %CONNECT_ADDR% shell dumpsys package >> "%OUT%" 2>&1
 
 echo Done. Nothing was changed on the watch.
-echo Send watch-inventory.txt back in the Muse chat.
+echo Keep watch-inventory.txt for your own review before disabling anything.
 echo It contains package names, model/software, RAM/battery-use stats and
 echo filtered display settings - no messages, no health readings, no
 echo passwords and no pairing code.

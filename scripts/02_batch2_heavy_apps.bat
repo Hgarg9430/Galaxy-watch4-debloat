@@ -1,8 +1,35 @@
 @echo off
 title Watch4 debloat BATCH 2 - heavy background apps (reversible)
 cd /d "%~dp0"
-set ADB=platform-tools\adb.exe
-if not exist "%ADB%" set ADB=adb.exe
+rem --- Find adb: beside scripts, one level up (repo layout), or PATH ---
+set "ADB="
+for %%P in ("%~dp0platform-tools\adb.exe" "%~dp0..\platform-tools\adb.exe" "%USERPROFILE%\Downloads\platform-tools\adb.exe") do (
+  if not defined ADB if exist "%%~P" set "ADB=%%~P"
+)
+if not defined ADB (
+  where adb.exe >nul 2>nul && set "ADB=adb.exe"
+)
+if not defined ADB (
+  echo ADB not found. Put platform-tools beside the scripts folder, then re-run.
+  pause
+  exit /b 1
+)
+rem --- Refuse to run unless exactly ONE device is connected ---
+rem (the dual-connection trap: adb refuses every command, nothing changes)
+set /a DEVCOUNT=0
+for /f "skip=1 tokens=2" %%S in ('"%ADB%" devices') do (
+  if "%%S"=="device" set /a DEVCOUNT+=1
+)
+if not "%DEVCOUNT%"=="1" (
+  echo.
+  echo Expected exactly 1 connected device, found %DEVCOUNT%.
+  echo If it says more than one, run:  adb disconnect
+  echo then:  adb connect ^<connection IP:port from the watch^>
+  echo then:  adb devices   ^(must list the watch exactly once^)
+  echo Nothing was changed.
+  pause
+  exit /b 1
+)
 echo Batch 2: disabling heavy background apps. Reversible with the undo file.
 echo.
 for %%P in (
